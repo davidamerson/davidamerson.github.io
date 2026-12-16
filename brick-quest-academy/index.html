@@ -48,9 +48,35 @@ dialog.panel{max-width:min(480px,calc(100% - 24px));color:var(--ink)}dialog::bac
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Brick Quest">
-  <script>if(window.isSecureContext&&'serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(console.error);}</script>
+  <script>
+  if(window.isSecureContext&&'serviceWorker' in navigator){
+    window.addEventListener('load',()=>{
+      const status=document.createElement('p');
+      status.setAttribute('role','status');
+      status.textContent='Offline භාවිතයට පිටපත සූදානම් කරමින්…';
+      document.getElementById('saves').querySelector('h2').after(status);
+      navigator.serviceWorker.ready.then(()=>{status.textContent='Offline භාවිතයට සූදානම්.';});
+      async function register(attempt){
+        try{
+          const registration=await navigator.serviceWorker.register('./sw.js');
+          const worker=registration.installing;
+          if(worker)worker.addEventListener('statechange',()=>{
+            if(worker.state==='redundant'&&!registration.active)retry(attempt);
+          });
+        }catch{retry(attempt);}
+      }
+      function retry(attempt){
+        if(attempt<1)return setTimeout(()=>register(attempt+1),3000);
+        status.textContent='Offline පිටපත සකස් වුණේ නැහැ. අන්තර්ජාලය සමඟ පිටුව නැවත විවෘත කරන්න.';
+      }
+      register(0);
+    },{once:true});
+  }
+  </script> 
 </head>
 <body>
   <header class="bar"><div class="bar-inner">
@@ -1095,14 +1121,18 @@ function stimulus(item){
 const questionText=item=>textSafe(item.prompt);
 const studyButton='<button class="button secondary" id="read-question">🔊 ප්‍රශ්නය අහන්න</button>';
 const feedback=(right,newCoin,extra='')=>'<p class="feedback '+(right?'':'bad')+'" role="status">'+(right?(newCoin?'හරි! +1 coin':'හරි! මේ ප්‍රශ්නය කළා.'):'තව ටිකක් පුහුණු වෙමු.')+(extra?'\n'+textSafe(extra):'')+'</p>';
-let speechAudio=null,activeRecorder=null,captureStream=null,recordURL=null,recognizer=null,clipGeneration=0,nativeRequest=0;
+let speechAudio=null,speechBuffer=null,voiceTimer=0,voicePlayId=0,activeRecorder=null,captureStream=null,recordURL=null,recognizer=null,clipGeneration=0,nativeRequest=0;
 function stopAudio(){
+  ++voicePlayId;clearTimeout(voiceTimer);
+  if(speechBuffer){try{speechBuffer.stop();}catch{}speechBuffer.disconnect();speechBuffer=null;}
   speechAudio?.pause();speechAudio=null;
   window.speechSynthesis?.cancel();
 }
 function playAudio(bytes,phrase){
   stopAudio();
+  const playId=voicePlayId;
   function speakText(){
+    if(playId!==voicePlayId)return;
     if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return notice('මේ උපාංගයේ හඬ වාදනය කරන්න බැහැ.');
     const utterance=new SpeechSynthesisUtterance(phrase);utterance.lang='en-GB';utterance.rate=.82;
     const voice=speechSynthesis.getVoices().find(v=>/^en[-_]GB$/i.test(v.lang));
@@ -1111,10 +1141,31 @@ function playAudio(bytes,phrase){
     speechSynthesis.speak(utterance);
   }
   if(bytes){
+    const Engine=window.AudioContext||window.webkitAudioContext;
+    if(Engine)try{
+      effectsContext??=new Engine();
+      if(effectsContext.state!=='running')effectsContext.resume().catch(()=>{});
+    }catch{}
     speechAudio=new Audio('data:audio/mpeg;base64,'+bytes);
     speechAudio.playbackRate=.88;speechAudio.preservesPitch=true;
     const clip=speechAudio;
-    return clip.play().catch(()=>{if(speechAudio===clip)speakText();});
+    async function rescuePlayback(){
+      if(playId!==voicePlayId||clip!==speechAudio||clip.ended||clip.currentTime>.01)return;
+      speechAudio=null;clip.pause();clearTimeout(voiceTimer);
+      if(!effectsContext||effectsContext.state!=='running')return speakText();
+      try{
+        const source=Uint8Array.from(atob(bytes),c=>c.charCodeAt(0));
+        const decoded=await effectsContext.decodeAudioData(source.buffer);
+        if(playId!==voicePlayId)return;
+        const node=effectsContext.createBufferSource();
+        node.buffer=decoded;node.playbackRate.value=.94;node.connect(effectsContext.destination);
+        node.onended=()=>{node.disconnect();if(speechBuffer===node)speechBuffer=null;};
+        speechBuffer=node;node.start();
+      }catch{ speakText(); }
+    }
+    voiceTimer=setTimeout(rescuePlayback,1600);
+    clip.addEventListener('timeupdate',()=>{if(clip===speechAudio&&clip.currentTime>.01)clearTimeout(voiceTimer);});
+    return clip.play().catch(rescuePlayback);
   }
   speakText();
 }

@@ -1,5 +1,5 @@
-const CACHE='brick-quest-academy-d5a2c843d7a7';
-const ASSETS=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./narration-de8a50a351.js'];
+const CACHE='brick-quest-academy-c0aabccb7b6c';
+const ASSETS=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./narration-79320b64a6.js'];
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())
 ));

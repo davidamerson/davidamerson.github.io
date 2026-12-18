@@ -1,5 +1,9 @@
 Figure attribution
-The models below were separated into poseable pieces for the workbench. Studio Editions adapt the listed sources with custom colour palettes and equipment. Each edition links to its model credit in Settings.
+Original colours and prints retained. Mesh grouping, UV selection, accessory positions and rigid joints adapted for the learning app. The supplied Deepstone model is a fixed display.
+Kai Drifter by HansWurschd is marked CC BY-NC 4.0 for non-commercial use.
+https://creativecommons.org/licenses/by-nc/4.0/
+https://creativecommons.org/licenses/by/4.0/
+These labels describe the source model licences. Character rights remain with their owners.
 
 LEGO Darth Vader by Neut2000
 CC BY 4.0
@@ -44,4 +48,103 @@ https://sketchfab.com/3d-models/lego-ninjago-digi-lloyd-79988bb284d44efc82e6c093
 Ninjago Kai by AlexDingo051
 CC BY 4.0
 https://sketchfab.com/3d-models/lego-ninjago-kai-low-poly-season-0-1-29838337fdd34284af2f716ecf79d04e
-https://creativecommons.org/licenses/by/4.0/
+
+Nya by kamdezbroz
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-nya-by-kd-e5e8f1bb9f404e41ae2256228a5bc3c8
+
+Morro by rhysgoligher
+CC-BY-4.0
+https://sketchfab.com/3d-models/morro-lego-ninjago-0edab63987c74518b5fd9655d6916d51
+
+Kai · Golden blade by kamdezbroz
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-by-kd-403e74c8addf4c1b8e698a4d1ba4bc3d
+
+Jay by kamdezbroz
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-jay-by-kd-9e2d7119763b49888606e5a2a62a533b
+
+Cole by kamdezbroz
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-cole-by-kd-ac15dbc8f9334fe893da241c616ec982
+
+Zane by kamdezbroz
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-zane-by-kd-7e161602c58a46d0a24881995d115afc
+
+Sensei Wu by kamdezbroz
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-sensei-wu-by-kd-5c3e40da316249989fe7fd9eaa17399c
+
+Lloyd by kamdezbroz
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-lloyd-by-kd-f02dac786f144fa9bf810aedd905646d
+
+Samukai by kamdezbroz
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-samukai-by-kd-47a21ee334a6476ea16b38f4b7ec3eb7
+
+Lloyd ZX V2 by RosieBroady
+CC-BY-4.0
+https://sketchfab.com/3d-models/lloyd-zx-v2-rigged-0bbead92bbe6434aba43557fce3870f8
+
+Cole · Earth by Pucc
+CC-BY-4.0
+https://sketchfab.com/3d-models/ninjago-cole-model-946748fa5dc24e29abb881bd06ff0435
+
+Kai Drifter by HansWurschd
+CC-BY-NC-4.0
+https://sketchfab.com/3d-models/lego-ninjago-kai-drifter-81ab432204f44c05872a398d32fe1e1c
+
+Lloyd ZX · Early design by RosieBroady
+CC-BY-4.0
+https://sketchfab.com/3d-models/lloyd-zx-lego-ninjago-outdated-a8b621fee54b4764913a4aebf9a2f6ba
+
+Techno Cole by Dr. Heinz Doofenshmirtz
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-techno-cole-e651461655a84ec7bf95f8aa3be391c7
+
+Jay ZX by Dr. Heinz Doofenshmirtz
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-jay-zx-d518d006709a40fa9195ecbcb8d0f9b5
+
+Young Lloyd by AlexDingo051
+CC-BY-4.0
+https://sketchfab.com/3d-models/young-lloyd-garmadon-low-poly-750b7ec1cf8c4eccb29a7bcdbab15b0a
+
+Cole ZX by Dr. Heinz Doofenshmirtz
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-cole-zx-bdd72c5fc1d9478489eb1888f6c857bc
+
+Kai · Fire by littleninjagoanimation
+CC-BY-4.0
+https://sketchfab.com/3d-models/kai-from-ninjago-1f874ab11a394ce2aedd4ab3e8438933
+
+Zane ZX by Dr. Heinz Doofenshmirtz
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-zane-zx-6d0c1435dd0a4d2c8896795ae41afa47
+
+Jay · Lightning by littleninjagoanimation
+CC-BY-4.0
+https://sketchfab.com/3d-models/jay-from-ninjago-8e54f6ca6c304dd1a7794bbb8263bfdf
+
+Kai Custom by lostXsoul
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-kai-custom-506bbb30c41a4fb59632e9f61762ad2d
+
+Zane Custom by lostXsoul
+CC-BY-4.0
+https://sketchfab.com/3d-models/lego-ninjago-zane-custom-9cfea1c369264807a146ce2288e9184a
+
+Zane · Deepstone by Not Cockatiel Slayer 稲妻の柱
+CC-BY-4.0
+https://sketchfab.com/3d-models/zane-deepstone-armor-77031e12fc7f49c09530addc5c7c1cd3
+
+Skeleton · Block style by Laui_og
+CC-BY-4.0
+https://sketchfab.com/3d-models/ninjago-skeleton-minecraft-entity-da0bdc58a3c046e2acbba1dfc6551fc8
+
+Samukai · Block style by Laui_og
+CC-BY-4.0
+https://sketchfab.com/3d-models/ninjago-samukai-minecraft-entity-6fbc03d6cbc3440db1869b0526fc8b39

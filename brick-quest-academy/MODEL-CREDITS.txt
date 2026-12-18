@@ -1,5 +1,5 @@
 Figure attribution
-Original colours and prints retained. Mesh grouping, UV selection, accessory positions and rigid joints adapted for the learning app. The supplied Deepstone model is a fixed display.
+Original colours and prints retained. Mesh grouping, UV selection, accessory positions and rigid joints adapted for the learning app. Zane Deepstone was split at the shoulders, waist and neck. The falcon attaches to the right arm.
 Kai Drifter by HansWurschd is marked CC BY-NC 4.0 for non-commercial use.
 https://creativecommons.org/licenses/by-nc/4.0/
 https://creativecommons.org/licenses/by/4.0/
